@@ -19,6 +19,8 @@ html, body {
 
 html { overflow-x: clip; }
 body {
+  position: relative;
+  min-height: 100svh;
   overflow-x: clip;
   color: #513b48;
   font-family: "Hiragino Mincho ProN", serif;
@@ -26,7 +28,7 @@ body {
 }
 
 .ambient {
-  position: fixed;
+  position: absolute;
   inset: 0;
   overflow: hidden;
   pointer-events: none;
