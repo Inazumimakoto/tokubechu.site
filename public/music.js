@@ -31,7 +31,7 @@ music.querySelectorAll('.logo-loop').forEach(loop => {
 
   const direction = loop.dataset.direction === 'left' ? 1 : -1;
   let animation, pointer, dragged, hovering, resumeTimer;
-  const pixelsPerSecond = 28;
+  const pixelsPerSecond = Number(loop.dataset.speed) || 28;
 
   function resume() {
     clearTimeout(resumeTimer);
