@@ -30,7 +30,6 @@ body {
   inset: 0;
   overflow: hidden;
   pointer-events: none;
-  background: #fff1f7;
 }
 
 .ambient__pink, .ambient__lilac {
