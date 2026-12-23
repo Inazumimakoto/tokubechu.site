@@ -187,13 +187,6 @@ body {
   width: min(100%, 580px);
   margin: 0 auto;
 }
-.collection__artist {
-  margin: 8px 0 0;
-  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
-  font-size: 13px;
-  letter-spacing: .18em;
-  color: #886879;
-}
 
 .video-gallery {
   min-width: 0;
