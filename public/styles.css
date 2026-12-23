@@ -30,36 +30,46 @@ body {
 .ambient {
   position: absolute;
   inset: 0;
-  overflow: hidden;
+  overflow: clip;
+  contain: paint;
   pointer-events: none;
+}
+
+.ambient::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(to bottom, var(--paper) 0, #fff1f799 44px, #fff1f700 132px),
+    linear-gradient(to top, var(--paper) 0, #fff1f799 44px, #fff1f700 132px);
 }
 
 .ambient__pink, .ambient__lilac {
   position: absolute;
-  inset: -22%;
+  inset: -12%;
   will-change: transform;
-  filter: blur(56px);
 }
 
 .ambient__pink {
   background:
-    radial-gradient(ellipse at 18% 19%, #f9d2e7 0%, transparent 37%),
-    radial-gradient(ellipse at 90% 72%, #f8cfe5 0%, transparent 38%),
-    radial-gradient(ellipse at 46% 94%, #fbd6e8 0%, transparent 40%);
+    radial-gradient(ellipse at 18% 22%, #f9d2e7e6 0%, #f9d2e780 22%, transparent 48%),
+    radial-gradient(ellipse at 90% 72%, #f8cfe5e6 0%, #f8cfe580 23%, transparent 50%),
+    radial-gradient(ellipse at 46% 90%, #fbd6e8e6 0%, #fbd6e880 24%, transparent 50%);
   animation: pink-drift 23s ease-in-out infinite alternate;
 }
 
 .ambient__lilac {
   background:
-    radial-gradient(ellipse at 15% 72%, #e1e7fb 0%, transparent 31%),
-    radial-gradient(ellipse at 73% 16%, #e6e9fb 0%, transparent 31%),
-    radial-gradient(ellipse at 93% 38%, #eed9f3 0%, transparent 32%);
+    radial-gradient(ellipse at 15% 72%, #e1e7fbe6 0%, #e1e7fb73 19%, transparent 42%),
+    radial-gradient(ellipse at 73% 20%, #e6e9fbe6 0%, #e6e9fb73 19%, transparent 42%),
+    radial-gradient(ellipse at 93% 40%, #eed9f3e6 0%, #eed9f373 20%, transparent 43%);
   animation: lilac-drift 29s ease-in-out infinite alternate;
   opacity: .82;
 }
 
 .stage {
-  position: fixed;
+  position: absolute;
   inset: 0;
   display: grid;
   place-items: center;
