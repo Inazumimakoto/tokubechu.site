@@ -1,6 +1,25 @@
 // LogoLoop's straight layout. Keep a single static set for keyboard and reduced motion.
 const quiet = matchMedia('(prefers-reduced-motion: reduce)');
-document.querySelectorAll('.logo-loop').forEach(loop => {
+const music = document.querySelector('.music');
+const scrollRows = new Map();
+
+// Keep trackpad inertia on the row and axis where the gesture began.
+let activeRow, previousWheel = -Infinity;
+music.addEventListener('wheel', event => {
+  if (event.ctrlKey || quiet.matches) return;
+  const dx = event.shiftKey && !event.deltaX ? event.deltaY : event.deltaX;
+  if (event.timeStamp - previousWheel > 180) {
+    activeRow = dx && (event.shiftKey || Math.abs(dx) >= Math.abs(event.deltaY))
+      ? event.target.closest('.logo-loop') : null;
+  }
+  previousWheel = event.timeStamp;
+  if (!activeRow?.classList.contains('is-moving')) return;
+  event.preventDefault();
+  const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? activeRow.clientWidth : 1;
+  scrollRows.get(activeRow)(dx * unit);
+}, { passive: false });
+
+music.querySelectorAll('.logo-loop').forEach(loop => {
   const strip = loop.firstElementChild;
   const copy = strip.cloneNode(true);
   copy.setAttribute('aria-hidden', 'true');
@@ -52,17 +71,46 @@ document.querySelectorAll('.logo-loop').forEach(loop => {
   };
   loop.onpointerleave = () => { hovering = false; resume(); };
   loop.ondragstart = e => e.preventDefault();
+  function resumeLater() {
+    clearTimeout(resumeTimer);
+    resumeTimer = setTimeout(resume, 1000);
+  }
+
+  scrollRows.set(loop, delta => {
+    if (!animation || pointer) return;
+    animation.pause();
+    const duration = animation.effect.getTiming().duration;
+    animation.currentTime = duration * 10 + animation.currentTime % duration
+      + direction * delta * 1000 / pixelsPerSecond;
+    resumeLater();
+  });
+
+  function horizontal(point) {
+    const dx = point.clientX - pointer.x;
+    const dy = point.clientY - pointer.y;
+    if (!pointer.axis && Math.hypot(dx, dy) >= 5) {
+      pointer.axis = Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y';
+    }
+    return pointer.axis === 'x';
+  }
+
+  loop.addEventListener('touchmove', event => {
+    if (pointer && event.touches.length === 1 && horizontal(event.touches[0]) && event.cancelable) {
+      event.preventDefault();
+    }
+  }, { passive: false });
+
   loop.onpointerdown = e => {
     dragged = false;
     if (!animation || !e.isPrimary || e.button) return;
     animation.pause();
     const duration = animation.effect.getTiming().duration;
-    pointer = { id: e.pointerId, x: e.clientX, time: duration * 10 + animation.currentTime % duration };
+    pointer = { id: e.pointerId, x: e.clientX, y: e.clientY, time: duration * 10 + animation.currentTime % duration };
   };
   loop.onpointermove = e => {
     if (pointer?.id !== e.pointerId || !animation) return;
     const delta = pointer.x - e.clientX;
-    if (!dragged && Math.abs(delta) < 6) return;
+    if (!horizontal(e)) return;
     if (!dragged) loop.setPointerCapture(e.pointerId);
     dragged = true;
     animation.currentTime = pointer.time + direction * delta * 1000 / pixelsPerSecond;
@@ -70,8 +118,7 @@ document.querySelectorAll('.logo-loop').forEach(loop => {
   loop.onpointerup = loop.onpointercancel = loop.onlostpointercapture = e => {
     if (pointer?.id !== e.pointerId || (e.type === 'lostpointercapture' && e.target !== loop)) return;
     pointer = null;
-    clearTimeout(resumeTimer);
-    resumeTimer = setTimeout(resume, 1000);
+    resumeLater();
   };
   loop.addEventListener('click', e => {
     if (dragged && e.detail) e.preventDefault();

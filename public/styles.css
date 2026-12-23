@@ -371,26 +371,9 @@ button:focus-visible, a:focus-visible, .video-track:focus-visible { outline: 2px
   align-self: center;
   margin-block: clamp(74px, 14svh, 164px) 48px;
   display: grid;
-  gap: 42px;
+  gap: 6px;
 }
 .music section { min-width: 0; }
-.music h2 {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  margin: 0 0 14px;
-  color: #924065;
-  font-size: 14px;
-  font-weight: 500;
-  letter-spacing: .16em;
-}
-.music h2::before, .music h2::after {
-  content: "";
-  width: 36px;
-  height: 1px;
-  background: #a13e6b46;
-}
 .logo-strip {
   display: flex;
   flex-wrap: wrap;
