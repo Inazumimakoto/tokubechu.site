@@ -2,9 +2,7 @@ const track = document.querySelector('.video-track');
 const slides = [...document.querySelectorAll('.video-slide')];
 const tabs = [...document.querySelectorAll('.video-tab')];
 const tabList = document.querySelector('.video-tabs');
-const arrows = [...document.querySelectorAll('.video-arrow')];
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-const rotation = document.querySelector('.rotation');
 const count = slides.length;
 // Only project the front arc. Recycle the 17 videos through it so adding
 // more videos never flattens the visible curve.
@@ -66,8 +64,6 @@ function render() {
 
 function schedule() {
   clearTimeout(timer);
-  rotation.textContent = automatic ? '停止' : '自動';
-  rotation.setAttribute('aria-label', automatic ? '自動送りを停止' : '自動送りを開始');
   if (automatic && !player && !drag && !document.hidden && track.clientWidth) {
     timer = setTimeout(() => move(target + 1), 3500);
   }
@@ -127,12 +123,6 @@ function choose(index) {
 }
 
 tabs.forEach(tab => tab.onclick = () => choose(slides.findIndex(s => s.dataset.category === tab.dataset.category)));
-arrows.forEach(arrow => arrow.onclick = () => choose(target + Number(arrow.dataset.direction)));
-rotation.onclick = () => {
-  automatic = !automatic;
-  if (automatic && player) move(current, true);
-  schedule();
-};
 reducedMotion.onchange = () => {
   automatic = !reducedMotion.matches;
   schedule();
@@ -201,6 +191,12 @@ track.onwheel = e => {
   wheelTimer = setTimeout(() => settle(wheelStart), 140);
 };
 track.onkeydown = e => {
+  if (e.target === track && e.key === ' ') {
+    e.preventDefault();
+    automatic = !automatic;
+    schedule();
+    return;
+  }
   const destinations = { ArrowLeft: target - 1, ArrowRight: target + 1, Home: 0, End: count - 1 };
   if (e.target === track && e.key === 'Enter') cards[current].poster.click();
   if (!Object.hasOwn(destinations, e.key)) return;
