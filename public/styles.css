@@ -369,7 +369,7 @@ button:focus-visible, a:focus-visible, .video-track:focus-visible { outline: 2px
 .music {
   width: min(100vw, 550px);
   align-self: center;
-  margin-block: clamp(74px, 14svh, 164px) 48px;
+  margin-block: 12px 48px;
   display: grid;
   gap: 6px;
 }
