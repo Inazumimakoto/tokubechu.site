@@ -47,3 +47,9 @@ React Bits の CircularCarousel（panorama、rise）を静的サイト用に移�
 横スワイプ、トラックパッド、カテゴリーのボタンで切り替えられる。動画欄にフォーカスすると左右キー・Home・Endも使える。サムネイルを押すと通常のYouTubeプレイヤーで再生し、別の動画に切り替えると再生中のプレイヤーを終了する。自動再生で音は鳴らさず、音源ファイルは配信しない。
 
 フレームワークとビルド処理は不要。Cloudflare Workers Static Assets では `public/` を配信対象にする。
+
+## 音楽配信リンク
+
+[＝LOVEの公式配信案内](https://equallove.lnk.to/TokubechuShite)のリンク先と同ページで使われる Linkfire の SVG を使用。各サービスのロゴは各権利者に帰属する。リンクは public/index.html、画像は public/assets/music/ にある。
+
+React Bits の LogoLoop の直線レイアウトを参考に、public/music.js でサブスク7件を左へ、購入3件を右へ毎秒28pxで流す。マウスを重ねると停止し、横ドラッグで位置を調整できる。キーボード操作時や動きを減らす設定では静止した一覧を表示する。
