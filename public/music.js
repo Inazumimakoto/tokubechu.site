@@ -2,6 +2,9 @@
 const quiet = matchMedia('(prefers-reduced-motion: reduce)');
 const music = document.querySelector('.music');
 const scrollRows = new Map();
+// Equal-width logo slots. Match the purchase row's cycle without sharing playback state.
+const purchaseCount = music.querySelector('[data-purchase] .logo-strip').childElementCount;
+const purchaseSpeed = 28;
 
 // Keep trackpad inertia on the row and axis where the gesture began.
 let activeRow, previousWheel = -Infinity;
@@ -31,7 +34,7 @@ music.querySelectorAll('.logo-loop').forEach(loop => {
 
   const direction = loop.dataset.direction === 'left' ? 1 : -1;
   let animation, pointer, dragged, hovering, resumeTimer;
-  const pixelsPerSecond = Number(loop.dataset.speed) || 28;
+  const pixelsPerSecond = purchaseSpeed * strip.childElementCount / purchaseCount;
 
   function resume() {
     clearTimeout(resumeTimer);
